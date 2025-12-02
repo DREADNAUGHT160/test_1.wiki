@@ -56,9 +56,12 @@ IMAGE_INSTALL:append = " radar-gesture-recognition "
 ### 4. Build the Image
 Compile the image with the gesture demo included:
 ```bash
-bitbake core-image-minimal
+bitbake zukimo-image-base
 ```
-
+Build a complete image
+```bash
+make build image tftp nfs
+```
 ### 5. Flash & Boot
 Refer to the [Zukimo Radar Demo Repository](https://github.com/yunjinli/zukimo_radar_demo) for flashing instructions.
 
