@@ -1,5 +1,3 @@
-# 2. System Architecture
-
 The system contains three main components:
 
 ### 1. Radar Sensor (Infineon BGT60TR13C)
