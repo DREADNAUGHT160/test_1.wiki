@@ -48,7 +48,7 @@ BBLAYERS ?= " \
 "
 ```
 
-**B) Add Package to `local.conf`**:
+**B) Add Package to `zukimo-BSP/layers/meta-zukimo/recipes-core/zukimo-image-base.bb`**:
 ```bash
 IMAGE_INSTALL:append = " radar-gesture-recognition "
 ```
