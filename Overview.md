@@ -1,19 +1,19 @@
-This project implements real-time hand-gesture recognition using the Infineon
-BGT60TR13C 60 GHz FMCW radar.
+# 1. Overview
+
+This project provides a radar-based hand gesture recognition demo for embedded Linux systems. It is designed to run on a Yocto-built image and use an Infineon XENSIV™ 60 GHz FMCW radar sensor (BGT60TR13C) to detect simple hand gestures (such as "up", "down", and "hold") in real time.
+
+The system utilizes a small CNN (Convolutional Neural Network) to classify gestures from radar signals. The radar returns a Range-Doppler data cube, which is projected into a time-series representation (Range-Time and Doppler-Time maps) to capture motion over time. This projection significantly reduces input dimensionality while preserving temporal features.
 
 Gestures supported:
-- **Up**
-- **Down**
-- **Hold**
+- **Up**: Hand moving upward
+- **Down**: Hand moving downward
+- **Hold**: Hand steady
 
-The pipeline:
+Pipeline:
+1. **Radar Data Acquisition**: The radar (BGT60TR13C) captures FMCW sweeps.
+2. **Preprocessing (Raspberry Pi)**: The Pi processes the raw data into Range-Doppler maps and then projects them into Range-Time and Doppler-Time maps.
+3. **Data Transmission**: Processed frames are sent to the Zukimo board via an Ethernet connection.
+4. **Inference (Zukimo)**: The Zukimo board runs a C++ application with a TVM-compiled CNN to classify the gesture.  
 
-1. Radar generates a **Range–Doppler cube**
-2. Raspberry Pi converts it into **Range–Time** and **Doppler–Time** projections
-3. The Zukimo board receives the processed data over Ethernet
-4. A lightweight CNN (compiled via Apache TVM) performs gesture classification
-5. The C++ inference application prints or forwards the result
-
-This demo was initially used to control the Chrome Dino game.
-
-![System Setup](images/radar_setup.png)
+## System Setup Diagram
+![Radar Setup](images/radar_setup.png)
