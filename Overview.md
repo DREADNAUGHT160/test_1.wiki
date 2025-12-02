@@ -1,5 +1,3 @@
-# 1. Overview
-
 This project implements real-time hand-gesture recognition using the Infineon
 BGT60TR13C 60 GHz FMCW radar.
 
