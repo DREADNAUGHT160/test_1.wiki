@@ -10,3 +10,4 @@ Use the left navigation to browse:
 5. [Running the Demo](5.-Running-the-Demo.md)
 6. [Troubleshooting](6.-Troubleshooting.md)
 7. [Appendix](7.-Appendix.md)
+8. [Zukimo Accelerator & QAT Guide](8.-Zukimo-Accelerator-Guide.md)
